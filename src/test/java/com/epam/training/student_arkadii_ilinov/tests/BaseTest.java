@@ -1,23 +1,27 @@
 package com.epam.training.student_arkadii_ilinov.tests;
 
+import com.epam.training.student_arkadii_ilinov.config.ConfigReader;
+import com.epam.training.student_arkadii_ilinov.driver.BrowserType;
+import com.epam.training.student_arkadii_ilinov.driver.DriverFactory;
+import com.epam.training.student_arkadii_ilinov.driver.DriverManager;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 public abstract class BaseTest {
-    protected WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
+        BrowserType browserType = BrowserType.fromString(ConfigReader.getBrowser());
+        DriverManager.setDriver(DriverFactory.createDriver(browserType));
     }
 
     @AfterMethod(alwaysRun = true)
     public void cleanUp() {
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverManager.quitDriver();
+    }
+
+    protected WebDriver getDriver() {
+        return DriverManager.getDriver();
     }
 }

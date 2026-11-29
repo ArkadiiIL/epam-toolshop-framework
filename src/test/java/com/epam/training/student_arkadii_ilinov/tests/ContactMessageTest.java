@@ -22,7 +22,7 @@ public class ContactMessageTest extends BaseTest {
     @BeforeMethod
     public void logInAsNewUser() {
         User user = UserFactory.createNewUser();
-        LoginPage loginPage = new HomePage(driver).open().header().clickSignIn();
+        LoginPage loginPage = new HomePage(getDriver()).open().header().clickSignIn();
         loginPage = UserSteps.register(loginPage, user);
         accountPage = UserSteps.login(loginPage, user);
     }
