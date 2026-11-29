@@ -1,7 +1,5 @@
 package com.epam.training.student_arkadii_ilinov.pages;
 
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -24,9 +22,8 @@ public class ProductPage extends BasePage {
     }
 
     public ProductPage setQuantity(int quantity) {
-        Keys platformKey = Platform.getCurrent().is(Platform.MAC) ? Keys.COMMAND : Keys.CONTROL;
-        String selectAll = Keys.chord(platformKey, "a");
-        clickable(quantityField).sendKeys(selectAll, Integer.toString(quantity));
+        clickable(quantityField).clear();
+        type(quantityField, Integer.toString(quantity));
         return this;
     }
 

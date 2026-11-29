@@ -17,7 +17,7 @@ public class RegistrationTest extends BaseTest {
     public void testRegistration() {
         User user = UserFactory.createNewUser();
         String expectedUsername = "%s %s".formatted(user.firstName(), user.lastName());
-        LoginPage loginPage = new HomePage(driver).open().header().clickSignIn();
+        LoginPage loginPage = new HomePage(getDriver()).open().header().clickSignIn();
         loginPage = UserSteps.register(loginPage, user);
         AccountPage accountPage = UserSteps.login(loginPage, user);
         String actualUsername = accountPage.header().getUserName();

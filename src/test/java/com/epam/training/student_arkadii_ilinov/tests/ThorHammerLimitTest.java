@@ -18,7 +18,7 @@ public class ThorHammerLimitTest extends BaseTest {
 
     @Test
     public void testThorHammerLimit() {
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage(getDriver());
         List<String> filteredItemList = homePage
                 .open()
                 .sortBy(NAME_DESC_OPTION)
