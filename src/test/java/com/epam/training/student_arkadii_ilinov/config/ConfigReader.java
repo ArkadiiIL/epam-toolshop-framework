@@ -9,4 +9,8 @@ public final class ConfigReader {
     public static String getBrowser() {
         return System.getProperty("browser", "chrome");
     }
+
+    public static String getEnvironment() {
+        return System.getProperty("environment", "dev");
+    }
 }

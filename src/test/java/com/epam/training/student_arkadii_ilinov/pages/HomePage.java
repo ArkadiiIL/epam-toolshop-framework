@@ -1,5 +1,6 @@
 package com.epam.training.student_arkadii_ilinov.pages;
 
+import com.epam.training.student_arkadii_ilinov.config.TestDataReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
@@ -9,7 +10,6 @@ import org.openqa.selenium.support.FindBy;
 import java.util.List;
 
 public class HomePage extends BasePage {
-    private static final String HOME_PAGE_URL = "https://practicesoftwaretesting.com/";
     private static final String ARIA_VALUE_NOW = "aria-valuenow";
     private static final By CHECKBOX_INPUT_BY = By.tagName("input");
 
@@ -30,7 +30,7 @@ public class HomePage extends BasePage {
     }
 
     public HomePage open() {
-        driver.navigate().to(HOME_PAGE_URL);
+        driver.navigate().to(TestDataReader.readProperty("base.url"));
         return this;
     }
 
