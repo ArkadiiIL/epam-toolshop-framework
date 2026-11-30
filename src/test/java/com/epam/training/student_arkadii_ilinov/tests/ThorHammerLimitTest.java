@@ -16,7 +16,7 @@ public class ThorHammerLimitTest extends BaseTest {
             "You can only have one %s in the cart.".formatted(THOR_HAMMER_NAME);
     private static final int ITEM_QUANTITY = 2;
 
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void testThorHammerLimit() {
         ProductFilter filter = ProductFilterFactory.createFilter();
         HomePage homePage = new HomePage(getDriver());

@@ -19,7 +19,7 @@ public class ContactMessageTest extends BaseTest {
 
     private AccountPage accountPage;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void logInAsNewUser() {
         User user = UserFactory.createNewUser();
         LoginPage loginPage = new HomePage(getDriver()).open().header().clickSignIn();
@@ -27,7 +27,7 @@ public class ContactMessageTest extends BaseTest {
         accountPage = UserSteps.login(loginPage, user);
     }
 
-    @Test
+    @Test(groups = "regression")
     public void testContactMessage() {
         ContactMessage contactMessage = ContactMessageFactory.createNewMessage();
         ContactPage contactPage = accountPage.header().clickContact();
