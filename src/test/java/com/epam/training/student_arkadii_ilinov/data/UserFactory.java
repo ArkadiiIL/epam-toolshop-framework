@@ -4,22 +4,27 @@ import com.epam.training.student_arkadii_ilinov.util.RandomGeneratorUtil;
 
 import java.time.LocalDate;
 
-public final class UserFactory {
+import static com.epam.training.student_arkadii_ilinov.config.TestDataReader.readProperty;
 
+public final class UserFactory {
     private UserFactory() {
     }
 
     public static User createNewUser() {
         return new User(
-                "TestName",
-                "TestLastName",
-                LocalDate.of(1990, 5, 10),
-                "PL",
-                "31-432",
-                "1",
-                "512849301",
+                readProperty("user.firstName"),
+                readProperty("user.lastName"),
+                getDateOfBirth(),
+                readProperty("user.country"),
+                readProperty("user.postalCode"),
+                readProperty("user.houseNumber"),
+                readProperty("user.phone"),
                 RandomGeneratorUtil.generateEmail(),
                 RandomGeneratorUtil.generatePassword()
         );
+    }
+
+    private static LocalDate getDateOfBirth() {
+        return LocalDate.parse(readProperty("user.dateOfBirth"));
     }
 }

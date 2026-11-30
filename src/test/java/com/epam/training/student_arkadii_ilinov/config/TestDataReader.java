@@ -12,6 +12,10 @@ public final class TestDataReader {
     private TestDataReader() {
     }
 
+    public static String getBaseUrl() {
+        return readProperty("base.url");
+    }
+
     public static String readProperty(String key) {
         String property = PROPERTIES.getProperty(key);
         if (property == null) {

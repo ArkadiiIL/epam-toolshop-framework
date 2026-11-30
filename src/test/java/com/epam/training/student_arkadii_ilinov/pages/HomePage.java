@@ -30,7 +30,7 @@ public class HomePage extends BasePage {
     }
 
     public HomePage open() {
-        driver.navigate().to(TestDataReader.readProperty("base.url"));
+        driver.navigate().to(TestDataReader.getBaseUrl());
         return this;
     }
 
