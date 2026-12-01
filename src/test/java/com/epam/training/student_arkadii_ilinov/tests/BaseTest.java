@@ -10,7 +10,7 @@ import org.testng.annotations.BeforeMethod;
 
 public abstract class BaseTest {
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         BrowserType browserType = BrowserType.fromString(ConfigReader.getBrowser());
         DriverManager.setDriver(DriverFactory.createDriver(browserType));

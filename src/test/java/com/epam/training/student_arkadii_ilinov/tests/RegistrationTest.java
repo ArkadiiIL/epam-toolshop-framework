@@ -13,7 +13,7 @@ import org.testng.asserts.SoftAssert;
 import static org.testng.Assert.assertEquals;
 
 public class RegistrationTest extends BaseTest {
-    @Test
+    @Test(groups = {"smoke", "regression"})
     public void testRegistration() {
         User user = UserFactory.createNewUser();
         String expectedUsername = "%s %s".formatted(user.firstName(), user.lastName());
