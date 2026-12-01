@@ -25,6 +25,7 @@ public class MessagesPage extends BasePage {
     }
 
     public MessageDetailsPage clickDetails(String subject) {
+        logger.info("Opening message details for subject '{}'", subject);
         WebElement subjectCell = findElementByTextInList(subjectCells, subject);
         WebElement row = subjectCell.findElement(PARENT_ROW_BY);
         row.findElement(DETAILS_LINK_BY).click();

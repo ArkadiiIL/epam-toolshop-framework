@@ -1,6 +1,8 @@
 package com.epam.training.student_arkadii_ilinov.pages;
 
 import com.epam.training.student_arkadii_ilinov.pages.component.Header;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -19,6 +21,7 @@ public abstract class BasePage {
     private static final Duration WAIT_TIMEOUT = Duration.ofSeconds(10);
     protected final WebDriver driver;
     protected final WebDriverWait wait;
+    protected final Logger logger = LogManager.getLogger(getClass());
 
     protected BasePage(WebDriver driver) {
         this.driver = driver;
@@ -31,6 +34,7 @@ public abstract class BasePage {
     }
 
     protected void waitForUrl(String urlPart) {
+        logger.debug("Waiting for URL containing '{}'", urlPart);
         wait.until(urlContains(urlPart));
     }
 
@@ -99,6 +103,7 @@ public abstract class BasePage {
     }
 
     protected void selectByValue(WebElement element, String value) {
+        logger.debug("Selecting value '{}'", value);
         new Select(clickable(element)).selectByValue(value);
     }
 }

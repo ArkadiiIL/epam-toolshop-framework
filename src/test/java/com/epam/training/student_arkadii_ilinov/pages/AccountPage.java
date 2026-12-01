@@ -16,6 +16,7 @@ public class AccountPage extends BasePage {
     }
 
     public ProfilePage clickProfile() {
+        logger.info("Opening profile page");
         clickable(profileNav).click();
         return new ProfilePage(driver);
     }

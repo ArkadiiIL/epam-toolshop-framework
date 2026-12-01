@@ -35,6 +35,7 @@ public class Header extends BasePage {
     }
 
     public LoginPage clickSignIn() {
+        logger.info("Opening sign in page");
         clickable(signInNav).click();
         return new LoginPage(driver);
     }
@@ -44,16 +45,19 @@ public class Header extends BasePage {
     }
 
     public ContactPage clickContact() {
+        logger.info("Opening contact page");
         clickable(contactNav).click();
         return new ContactPage(driver);
     }
 
     public Header clickUserMenu() {
+        logger.info("Opening user menu");
         clickable(userMenu).click();
         return this;
     }
 
     public MessagesPage clickMyMessages() {
+        logger.info("Opening my messages");
         clickable(myMessagesNav).click();
         return new MessagesPage(driver);
     }

@@ -1,11 +1,15 @@
 package com.epam.training.student_arkadii_ilinov.config;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.Properties;
 
 public final class TestDataReader {
+    private static final Logger LOGGER = LogManager.getLogger(TestDataReader.class);
     private static final String PROPERTIES_FILE = ConfigReader.getEnvironment() + ".properties";
     private static final Properties PROPERTIES = loadProperties();
 
@@ -35,6 +39,7 @@ public final class TestDataReader {
                 );
             }
             properties.load(fileStream);
+            LOGGER.info("Loaded test data from '{}'", PROPERTIES_FILE);
         } catch (IOException e) {
             throw new UncheckedIOException("Failed to load properties file '%s'".formatted(PROPERTIES_FILE), e);
         }

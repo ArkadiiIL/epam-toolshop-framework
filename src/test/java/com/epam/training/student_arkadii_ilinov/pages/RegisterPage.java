@@ -47,6 +47,7 @@ public class RegisterPage extends BasePage {
     }
 
     public RegisterPage fillRegisterForm(User user) {
+        logger.info("Filling registration form for '{}'", user.email());
         type(firstNameField, user.firstName());
         type(lastNameField, user.lastName());
         type(dateOfBirthField, user.dateOfBirth().toString());
@@ -61,6 +62,7 @@ public class RegisterPage extends BasePage {
     }
 
     public LoginPage clickRegisterButton() {
+        logger.info("Submitting registration form");
         clickable(registerButton).click();
         return new LoginPage(driver);
     }
