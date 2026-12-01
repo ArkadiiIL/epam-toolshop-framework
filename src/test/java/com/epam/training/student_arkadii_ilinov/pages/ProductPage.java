@@ -22,12 +22,14 @@ public class ProductPage extends BasePage {
     }
 
     public ProductPage setQuantity(int quantity) {
+        logger.info("Setting quantity to {}", quantity);
         clickable(quantityField).clear();
         type(quantityField, Integer.toString(quantity));
         return this;
     }
 
     public ProductPage addToCart() {
+        logger.info("Adding product to cart");
         clickable(addToCartButton).click();
         return this;
     }

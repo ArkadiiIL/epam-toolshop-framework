@@ -25,16 +25,19 @@ public class ContactPage extends BasePage {
     }
 
     public ContactPage selectSubject(String subject) {
+        logger.info("Selecting subject '{}'", subject);
         selectByValue(subjectDropdown, subject);
         return this;
     }
 
     public ContactPage enterMessage(String message) {
+        logger.info("Entering contact message: '{}'", message);
         type(messageField, message);
         return this;
     }
 
     public ContactPage clickSend() {
+        logger.info("Sending contact message");
         clickable(sendButton).click();
         return this;
     }

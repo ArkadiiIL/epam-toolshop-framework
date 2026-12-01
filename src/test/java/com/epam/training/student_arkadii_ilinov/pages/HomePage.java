@@ -30,16 +30,20 @@ public class HomePage extends BasePage {
     }
 
     public HomePage open() {
-        driver.navigate().to(TestDataReader.getBaseUrl());
+        String url = TestDataReader.getBaseUrl();
+        logger.info("Opening home page: {}", url);
+        driver.navigate().to(url);
         return this;
     }
 
     public HomePage sortBy(String sortOption) {
+        logger.info("Sorting products by '{}'", sortOption);
         selectByValue(sortDropdown, sortOption);
         return this;
     }
 
     public HomePage setMaxPrice(int maxPrice) {
+        logger.info("Setting max price to {}", maxPrice);
         WebElement clickablePoint = clickable(maxSliderPoint);
         int valueMin = getIntDomAttribute(clickablePoint, "aria-valuemin");
         int valueMax = getIntDomAttribute(clickablePoint, "aria-valuemax");
@@ -65,6 +69,7 @@ public class HomePage extends BasePage {
     }
 
     public HomePage setCategorySelected(String name, boolean selected) {
+        logger.info("Setting category '{}' selected: {}", name, selected);
         WebElement checkBoxInput =
                 findElementByTextInList(categoryCheckBoxList, name).findElement(CHECKBOX_INPUT_BY);
         if (checkBoxInput.isSelected() != selected) {
@@ -74,6 +79,7 @@ public class HomePage extends BasePage {
     }
 
     public ProductPage clickProduct(String productName) {
+        logger.info("Opening product '{}'", productName);
         findElementByTextInList(filteredProductNames, productName).click();
         return new ProductPage(driver);
     }

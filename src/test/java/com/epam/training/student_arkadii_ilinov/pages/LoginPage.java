@@ -25,17 +25,20 @@ public class LoginPage extends BasePage {
     }
 
     public LoginPage fillLoginForm(String email, String password) {
+        logger.info("Filling login form for '{}'", email);
         type(emailInputField, email);
         type(passwordInputField, password);
         return this;
     }
 
     public RegisterPage clickRegisterLink() {
+        logger.info("Opening registration form");
         clickable(registerLink).click();
         return new RegisterPage(driver);
     }
 
     public AccountPage clickLoginButton() {
+        logger.info("Submitting login form");
         clickable(loginButton).click();
         return new AccountPage(driver);
     }
