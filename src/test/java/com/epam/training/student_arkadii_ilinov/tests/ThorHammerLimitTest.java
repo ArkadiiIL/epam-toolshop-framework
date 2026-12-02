@@ -13,7 +13,7 @@ import static org.testng.Assert.*;
 public class ThorHammerLimitTest extends BaseTest {
     private static final String THOR_HAMMER_NAME = "Thor Hammer";
     private static final String TOAST_LIMIT_MESSAGE =
-            "You can only have one %s in the cart.".formatted(THOR_HAMMER_NAME);
+            "Fail".formatted(THOR_HAMMER_NAME);
     private static final int ITEM_QUANTITY = 2;
 
     @Test(groups = {"smoke", "regression"})
